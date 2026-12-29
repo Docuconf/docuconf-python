@@ -34,8 +34,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# TLS, CA bundle and keystore file inputs.
-tls = ["cryptography>=42"]
+# TLS, CA bundle and keystore file inputs. 42.0.0 and 42.0.1 crash on a
+# malformed PKCS#12 keystore (CVE-2024-0727).
+tls = ["cryptography>=42.0.2"]
 yaml = ["PyYAML>=6"]
 # Contract-first mode: check json variables against their JSON Schema.
 jsonschema = ["jsonschema>=4.18"]
@@ -53,7 +54,7 @@ Specification = "https://github.com/docuconf/docuconf-go/blob/main/spec/SPEC.md"
 [dependency-groups]
 dev = [
   "pytest>=8",
-  "cryptography>=42",
+  "cryptography>=42.0.2",
   "PyYAML>=6",
   "jsonschema>=4.18",
   "ruff>=0.6",
